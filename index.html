@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;padding:20px;
+}
+header{display:flex;align-items:center;gap:12px}
+.logo{
+ background:linear-gradient(135deg,#7657ff,#19c8d8);
+ padding:12px;border-radius:14px;font-weight:bold;
+}
+h1{font-size:25px;margin:0}
+small{color:#999}
+main{max-width:700px;margin:65px auto 0;text-align:center}
+h2{font-size:32px}
+p{color:#a6a8b5}
+.subjects{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0}
+.subjects button{
+ background:#171b29;color:white;border:1px solid #30364a;
+ padding:12px 17px;border-radius:12px;
+}
+.chat{
+ background:#141824;border:1px solid #30364a;
+ border-radius:18px;padding:12px;
+ display:flex;gap:8px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ border:0;outline:0;color:white;padding:12px;font-size:16px;
+}
+#send{
+ background:#7657ff;color:white;border:0;
+ padding:12px 18px;border-radius:12px;
+}
+#messages{margin:20px 0;text-align:right}
+.message{
+ background:#171b29;padding:15px;border-radius:12px;
+ margin:10px 0;line-height:1.7;overflow-wrap:anywhere;
+}
+footer{margin-top:35px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">N</div>
+ <div><h1>NOVA AI</h1><small>SMART STUDY ASSISTANT</small></div>
+</header>
+<main>
+ <h2>مرحباً بك في NOVA AI</h2>
+ <p>رفيقك الذكي للتعلم والنجاح. ماذا تريد أن تتعلم اليوم؟</p>
+ <div class="subjects">
+  <button onclick="choose('الرياضيات')">📐 الرياضيات</button>
+  <button onclick="choose('الفيزياء')">⚛️ الفيزياء</button>
+  <button onclick="choose('اللغات')">🌍 اللغات</button>
+  <button onclick="choose('الأدب')">📚 الأدب</button>
+ </div>
+ <div id="messages"></div>
+ <div class="chat">
+  <input id="question" placeholder="اكتب سؤالك هنا...">
+  <button id="send" onclick="send()">إرسال</button>
+ </div>
+ <footer>© 2026 NOVA AI · Learn Without Limits</footer>
+</main>
+<script>
+function choose(subject){
+ document.getElementById('question').value=
+ "بغيت نتعلم "+subject;
+}
+function send(){
+ const input=document.getElementById('question');
+ const value=input.value.trim();
+ if(!value)return;
+ const box=document.getElementById('messages');
+ box.innerHTML += '<div class="message">أنت: '+escapeHTML(value)+'</div>';
+ box.innerHTML += '<div class="message">مرحباً بك في NOVA AI! هذه نسخة تجريبية من الواجهة. سيتم ربط المساعد بالذكاء الاصطناعي في المرحلة القادمة.</div>';
+ input.value='';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;',
+ '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+</script>
+</body>
+</html>
