@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#0b1020;color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;display:flex;flex-direction:column
+}
+header{
+padding:20px;background:#141c30;
+border-bottom:1px solid #26334d;
+font-size:25px;font-weight:bold;color:#70a5ff
+}
+main{
+width:100%;max-width:750px;margin:auto;
+padding:20px;flex:1
+}
+.welcome{text-align:center;margin-top:65px}
+.welcome h1{font-size:35px;color:#70a5ff}
+.welcome p{color:#aab5ca}
+#chat{margin-top:30px}
+.msg{
+padding:14px;margin:12px 0;border-radius:13px;
+background:#1b2740;line-height:1.7;
+overflow-wrap:anywhere
+}
+.user{background:#244b78}
+form{
+display:flex;gap:8px;margin-top:25px
+}
+input{
+flex:1;min-width:0;padding:15px;border-radius:12px;
+border:1px solid #354462;background:#172137;
+color:white;font-size:16px
+}
+button{
+padding:14px 20px;border:0;border-radius:12px;
+background:#397de8;color:white;font-weight:bold
+}
+</style>
+</head>
+<body>
+<header>✦ NOVA AI</header>
+<main>
+<div class="welcome">
+<h1>مرحبا بك في NOVA AI</h1>
+<p>مساعدك الذكي في الدراسة والتعلم</p>
+</div>
+<div id="chat"></div>
+<form id="form">
+<input id="question" placeholder="اكتب سؤالك هنا..." required>
+<button type="submit">إرسال</button>
+</form>
+</main>
+<script>
+document.getElementById("form").onsubmit=function(e){
+e.preventDefault();
+const q=document.getElementById("question");
+const chat=document.getElementById("chat");
+if(!q.value.trim())return;
+chat.innerHTML += '<div class="msg user"></div>';
+chat.lastElementChild.textContent=q.value;
+chat.innerHTML += '<div class="msg">سيتم ربط NOVA AI بالمحرك الذكي في الخطوة القادمة.</div>';
+q.value="";
+};
+</script>
+</body>
+</html>
