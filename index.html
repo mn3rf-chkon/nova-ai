@@ -7,6 +7,37 @@
 <title>NOVA AI</title>
 <style>
 *{box-sizing:border-box}
+
+<script>
+const NOVA_API = "https://nova-ai-study.sassiouima.workers.dev";
+
+async function askNOVA(question) {
+  const response = await fetch(NOVA_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      messages: [
+        {
+          role: "user",
+          content: question
+        }
+      ]
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "NOVA AI error");
+  }
+
+  return data.choices[0].message.content;
+}
+</script>
+</body>
+
 body{
  margin:0;background:#090b12;color:white;
  font-family:Arial,sans-serif;
