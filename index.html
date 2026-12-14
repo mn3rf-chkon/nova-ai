@@ -206,12 +206,12 @@ async function send(){
   answer.textContent =
    "NOVA AI: " + data.choices[0].message.content;
 
- }catch(error){
+}catch(error){
 
   answer.textContent =
-   "NOVA AI: تعذر الاتصال. حاول مرة أخرى.";
+   "NOVA AI: " + error.message;
 
-  console.error(error);
+}
 
  }finally{
 
